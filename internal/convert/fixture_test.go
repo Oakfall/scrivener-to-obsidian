@@ -52,9 +52,12 @@ func TestConvertFixture(t *testing.T) {
 		"Manuscript/01 Part One/02 The Tin.md",
 		"Manuscript/01 Part One/03 Verse.md",
 		"Manuscript/02 Part Two",
+		"Characters/01 Mara.md",
+		"Characters/02 Stallholders/01 Tom.md",
 		"Research/01 Gazette.pdf",
 		"Research/01 Gazette.md",
 		"Research/02 Map notes.md",
+		"Research/03 Places/01 Stillwater.md",
 		"_attachments/C1-1.png",
 		"_snapshots/C1/2020-01-20T04-27-36Z First Draft.md",
 		"_snapshots/C1/2020-06-01T16-00-00Z Untitled.md",
@@ -96,6 +99,27 @@ func TestConvertFixture(t *testing.T) {
 	if !strings.Contains(folder, "type: \"folder\"") || !strings.Contains(folder, "Part One begins here.") || !strings.Contains(folder, "label: \"Red\"") {
 		t.Errorf("folder note: %s", folder)
 	}
+	// the Novel template's Characters and Places folders type their sheets, matched by name; a subfolder is a faction
+	mara := read(t, filepath.Join(pd, "Characters/01 Mara.md"))
+	for _, want := range []string{"type: \"character\"", "match_names: true"} {
+		if !strings.Contains(mara, want) {
+			t.Errorf("Mara.md lacks %s:\n%s", want, mara)
+		}
+	}
+	if strings.Contains(mara, "faction") {
+		t.Errorf("a sheet straight under Characters has no faction:\n%s", mara)
+	}
+	tom := read(t, filepath.Join(pd, "Characters/02 Stallholders/01 Tom.md"))
+	if !strings.Contains(tom, "faction: \"Stallholders\"") {
+		t.Errorf("Tom.md lacks the subfolder as faction:\n%s", tom)
+	}
+	still := read(t, filepath.Join(pd, "Research/03 Places/01 Stillwater.md"))
+	if !strings.Contains(still, "type: \"setting\"") || !strings.Contains(still, "match_names: true") || strings.Contains(still, "faction") {
+		t.Errorf("Stillwater.md should be a setting with match_names and no faction:\n%s", still)
+	}
+	if notes := read(t, filepath.Join(pd, "Research/02 Map notes.md")); !strings.Contains(notes, "type: \"text\"") {
+		t.Errorf("a research note stays text:\n%s", notes)
+	}
 	side := read(t, filepath.Join(pd, "Research/01 Gazette.md"))
 	if !strings.Contains(side, "type: \"pdf\"") || !strings.Contains(side, "![[01 Gazette.pdf]]") || !strings.Contains(side, "The flood report.") {
 		t.Errorf("sidecar: %s", side)
@@ -115,7 +139,7 @@ func TestConvertFixture(t *testing.T) {
 		}
 	}
 	man := read(t, filepath.Join(pd, ".scriv2obsidian.json"))
-	for _, want := range []string{`"documents": 6`, `"snapshots": 3`, `"assets": 1`, `"attachments": 1`, `"skipped_trash": 1`, `"uuid": "OLD"`} {
+	for _, want := range []string{`"documents": 9`, `"snapshots": 3`, `"assets": 1`, `"attachments": 1`, `"skipped_trash": 1`, `"uuid": "OLD"`} {
 		if !strings.Contains(man, want) {
 			t.Errorf("manifest missing %q\n%s", want, man)
 		}
@@ -156,7 +180,7 @@ func TestDryRunWritesNothing(t *testing.T) {
 	if _, err := os.Stat(out); err == nil {
 		t.Error("dry run created the output directory")
 	}
-	if res.Manifest.Counts["documents"] != 6 {
+	if res.Manifest.Counts["documents"] != 9 {
 		t.Errorf("dry run counts: %v", res.Manifest.Counts)
 	}
 }

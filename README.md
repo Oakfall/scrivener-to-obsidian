@@ -114,6 +114,8 @@ Run it as many times as you like; the source package is read-only to the tool.
 
 **Does not:** Scrivener named styles, fonts, colours, alignment, and tables. Scrivener 1 and 2 projects are not read; open and save them in Scrivener 3 first.
 
+**Characters and places.** Scrivener has no document type for a character sheet, so the importer reads the Novel template's convention: a document under a folder called Characters becomes a character, one under Places, Settings, or Locations becomes a setting, at the root or inside Research. Each is matched by name in the prose, and a subfolder of Characters is written as its documents' faction, the way a cast is grouped. Sheets kept anywhere else stay text; a reader can retype a folder afterwards.
+
 **Two behaviours worth knowing.** Trash is skipped, including snapshots of trashed documents; `inspect` shows those separately, and `-include-trash` brings them along. When Scrivener left two snapshot files for one instant, one per time zone the Mac was in, the importer keeps one if the bytes are identical and both if they differ.
 
 ## Questions

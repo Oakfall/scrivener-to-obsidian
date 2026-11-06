@@ -441,10 +441,24 @@ func baseFront(project *scrivx.Project, it *scrivx.Item, p *planned, opts Option
 	case it.IsAsset():
 		typ = "other"
 	}
+	var faction string
+	if typ == "text" {
+		if kind, group := subjectKind(it); kind != "" {
+			typ = kind
+			faction = group
+		}
+	}
 	f := []Field{
 		{"id", it.UUID},
 		{"title", it.Title},
 		{"type", typ},
+	}
+	if typ == "character" || typ == "setting" {
+		// a sheet is matched by name in the prose; Scrivener text never links to it
+		f = append(f, Field{"match_names", true})
+		if faction != "" {
+			f = append(f, Field{"faction", faction})
+		}
 	}
 	if opts.NoPrefix && it.Parent != nil {
 		f = append(f, Field{"order", p.order})
@@ -616,4 +630,32 @@ func writeFile(path string, data []byte) error {
 		return err
 	}
 	return os.WriteFile(path, data, 0o644)
+}
+
+// subjectKind reads the Novel template's convention: a text document inside a folder called
+// Characters is a character sheet, one inside Places, Settings, or Locations is a setting.
+// The folder may sit at the root or inside Research. A subfolder between that folder and the
+// document, the way writers group a cast, is returned as the character's faction.
+func subjectKind(it *scrivx.Item) (kind, faction string) {
+	var below *scrivx.Item // the ancestor just under the Characters or Places folder, when there is one
+	for anc := it.Parent; anc != nil; anc = anc.Parent {
+		if anc.Type != scrivx.TypeFolder {
+			below = anc
+			continue
+		}
+		switch strings.ToLower(strings.TrimSpace(anc.Title)) {
+		case "characters":
+			kind = "character"
+		case "places", "settings", "locations":
+			kind = "setting"
+		default:
+			below = anc
+			continue
+		}
+		if kind == "character" && below != nil && below.IsContainer() {
+			faction = strings.TrimSpace(below.Title)
+		}
+		return kind, faction
+	}
+	return "", ""
 }

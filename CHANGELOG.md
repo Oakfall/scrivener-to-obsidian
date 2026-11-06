@@ -17,6 +17,7 @@ Not yet cut. Scope in `ROADMAP.md`.
 - Layout and frontmatter per the Oakfall spec: numbered folders and files, folder notes, project note, every document field, notes callout, `-no-prefix`.
 - Footnotes to `[^n]`, comments to `%% %%`, internal links to wikilinks with the original text, web links kept, inline images to `_attachments/`.
 - Research PDFs, images, and other files copied with their binder position, with a sidecar note when they carry a synopsis or notes.
+- The Novel template's folders type their sheets: a document under a folder called Characters is written with `type: character`, one under Places, Settings, or Locations with `type: setting`, each with `match_names: true` so the prose finds it by name. A subfolder of Characters becomes its documents' `faction`.
 - Snapshots written to the `_snapshots/` files store, and with `-git` replayed as commits with original dates and `Snapshot-*` trailers, followed by one import commit per project.
 - `convert`, `inspect`, `-dry-run`, and a `.scriv2obsidian.json` manifest per project.
 - `version` reports the release tag, or the module version under `go install`.

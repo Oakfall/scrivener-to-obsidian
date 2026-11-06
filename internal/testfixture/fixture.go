@@ -52,10 +52,21 @@ func Write(root string) error {
         <BinderItem UUID="P2" Type="Folder"><Title>Part Two</Title></BinderItem>
       </Children>
     </BinderItem>
+    <BinderItem UUID="CH" Type="Folder"><Title>Characters</Title>
+      <Children>
+        <BinderItem UUID="CH1" Type="Text"><Title>Mara</Title></BinderItem>
+        <BinderItem UUID="CHG" Type="Folder"><Title>Stallholders</Title>
+          <Children><BinderItem UUID="CH2" Type="Text"><Title>Tom</Title></BinderItem></Children>
+        </BinderItem>
+      </Children>
+    </BinderItem>
     <BinderItem UUID="RES" Type="ResearchFolder"><Title>Research</Title>
       <Children>
         <BinderItem UUID="PDF1" Type="PDF"><Title>Gazette</Title></BinderItem>
         <BinderItem UUID="N1" Type="Text"><Title>Map notes</Title></BinderItem>
+        <BinderItem UUID="PL" Type="Folder"><Title>Places</Title>
+          <Children><BinderItem UUID="PL1" Type="Text"><Title>Stillwater</Title></BinderItem></Children>
+        </BinderItem>
       </Children>
     </BinderItem>
     <BinderItem UUID="TRASH" Type="TrashFolder"><Title>Trash</Title>
@@ -95,6 +106,12 @@ Stanza two\
 	mk("Files/Data/P1/content.rtf", hdr+`Part One begins here.\
 }`)
 	mk("Files/Data/N1/content.rtf", hdr+`Harbour to the east.\
+}`)
+	mk("Files/Data/CH1/content.rtf", hdr+`Keeps the house.\
+}`)
+	mk("Files/Data/CH2/content.rtf", hdr+`Sells buttons.\
+}`)
+	mk("Files/Data/PL1/content.rtf", hdr+`A ford below the mountains.\
 }`)
 	mk("Files/Data/PDF1/content.pdf", "%PDF-1.4 fake\n")
 	mk("Files/Data/PDF1/synopsis.txt", "The flood report.")
