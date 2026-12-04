@@ -1,3 +1,26 @@
+<!-- markframe:start -->
+<p align="center">
+  <img src="./brand/readme/hero.svg" width="100%" alt="Header"/>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></a>&nbsp;
+  <a href="#before-and-after"><img src="./brand/readme/nav-before-after.svg" alt="Before &amp; After"/></a>&nbsp;
+  <a href="#how-snapshots-become-history"><img src="./brand/readme/nav-git-snapshots.svg" alt="Git Snapshots"/></a>&nbsp;
+  <a href="docs/FAQ.md"><img src="./brand/readme/nav-faq.svg" alt="FAQ"/></a>
+</p>
+
+<p align="center">
+  <a href="#before-and-after"><img src="./brand/readme/card-preserves-links-comments.svg" width="48.8%" alt="Preserves Links &amp; Comments"/></a>&nbsp;
+  <a href="#how-snapshots-become-history"><img src="./brand/readme/card-dated-snapshot-replay.svg" width="48.8%" alt="Dated Snapshot Replay"/></a>
+  <br/>
+  <a href="#what-survives-and-what-does-not"><img src="./brand/readme/card-typed-character-place-sheets.svg" width="48.8%" alt="Typed Character &amp; Place Sheets"/></a>&nbsp;
+  <a href="#quick-start"><img src="./brand/readme/card-inspect-dry-run-convert.svg" width="48.8%" alt="Inspect, Dry-Run &amp; Convert"/></a>
+</p>
+
+---
+<!-- markframe:end -->
+
 # scrivener-to-obsidian
 
 Turn a Scrivener project into an Obsidian vault **without losing your history.** Binder order, synopses, notes, labels, footnotes, links, research files, and every snapshot you ever took, replayed as git commits with their original titles and dates.

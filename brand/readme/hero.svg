@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="238" viewBox="0 0 860 238" fill="none">
+  <defs>
+    <linearGradient id="spec" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9cc78a"/>
+      <stop offset="50%" stop-color="#7eb89a"/>
+      <stop offset="100%" stop-color="#b6c99b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#7eb89a" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#b6c99b" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#111a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f4a2e"/>
+      <stop offset="100%" stop-color="#18241a"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#29382a" fill-opacity="0.45"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect width="860" height="238" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="860" height="238" fill="#111a12"/>
+    <rect width="860" height="238" fill="url(#glow)"/>
+    <rect x="490" y="0" width="370" height="238" fill="url(#dots)"/>
+    <rect x="0" y="0" width="860" height="3" fill="url(#spec)"/>
+
+    <rect x="36" y="22" width="40" height="42" rx="10" fill="url(#markTile)" stroke="#4b6b49" stroke-opacity="0.85" stroke-width="1"/>
+    <svg x="41" y="27" width="30" height="32" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid meet">
+        <path fill="#e6eee0" fill-rule="evenodd" d="M7.85 98.15 C5.3 97.85 4.4 95.75 5.45 93.35 C7.55 88.55 9.8 84.95 10.4 81.8 C11.15 78.2 9.95 74.75 7.7 70.85 C5.75 67.55 5.15 64.7 6.8 62.6 C8.45 60.5 10.7 60.8 12.8 62 C15.05 63.35 17 62.75 18.05 60.8 C20.15 56.75 16.85 48.8 13.7 42.8 C11.6 38.75 12.35 34.25 15.65 31.7 C18.65 29.3 21.35 30.2 24.5 33.05 C26.75 35.15 29.6 37.7 31.4 36.65 C34.4 35.15 35.6 30.2 34.55 25.25 C33.05 18.95 33.65 14.3 36.5 9.95 C39.65 5.45 44 4.25 47.6 5.3 C51.65 6.2 52.85 10.1 54.65 13.25 C55.7 15.5 57.2 15.8 58.25 13.1 C59.6 9.35 61.1 6.65 63.8 7.1 C69.35 7.85 80.75 14.15 87.2 19.4 C90.05 21.8 90.8 24.35 89 27.8 C87.2 31.25 83.6 33.5 81.5 35.9 C80 37.85 80.9 39.35 84.65 40.4 C90.95 42.35 94.4 45.8 93.35 50.6 C92.3 55.7 87.95 58.85 83 59.6 C77.75 60.5 72.05 58.55 66.8 59.3 C62.3 59.9 59.45 61.1 59.45 63.2 C59.45 65.3 63.2 67.1 66.2 69.8 C69.8 73.25 69.2 77.45 65.3 79.85 C61.1 82.55 55.55 81.95 49.85 80.3 C45.35 78.95 41.75 78.05 40.25 79.85 C39.05 81.35 41.15 83.45 40.25 85.25 C39.35 87.35 36.2 87.35 32.6 86.75 C28.25 85.85 25.1 85.25 21.8 86.3 C15.95 88.25 13.1 92 11 96.5 C10.4 97.85 9.05 98.75 7.85 98.15 Z M14 88 C29 65 47 47 61 37 C43 54 28 72 14 88 Z"/>
+    </svg>
+    <text x="86" y="40" fill="#e6eee0" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.4">scriv2obsidian</text>
+    <text x="86" y="57" fill="#9cc78a" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4">SCRIVENER 3 IMPORTER  ·  GO STDLIB ONLY</text>
+    <text x="36" y="98" fill="#e6eee0" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700">Move out of Scrivener.</text>
+    <text x="36" y="131" fill="#9cc78a" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700">Keep every snapshot.</text>
+    <text x="36" y="159" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Converts a .scriv project into an Oakfall vault without touching the source.</text>
+    <text x="36" y="178" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Replays every dated snapshot as a git commit; one static Go binary.</text>
+
+    <g transform="translate(36, 196)">
+      <rect x="0" y="0" width="133" height="24" rx="12" fill="#213220" stroke="#29382a"/>
+      <circle cx="14" cy="12" r="3.5" fill="#9cc78a"/>
+      <text x="25" y="16" fill="#e6eee0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Go Stdlib Only</text>
+      <rect x="143" y="0" width="167" height="24" rx="12" fill="#213220" stroke="#29382a"/>
+      <circle cx="157" cy="12" r="3.5" fill="#9fd4a6"/>
+      <text x="168" y="16" fill="#e6eee0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Git Snapshot Replay</text>
+      <rect x="320" y="0" width="146" height="24" rx="12" fill="#213220" stroke="#29382a"/>
+      <circle cx="334" cy="12" r="3.5" fill="#7eb89a"/>
+      <text x="345" y="16" fill="#e6eee0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Read-Only Source</text>
+    </g>
+    <g transform="translate(528, 38)">
+      <rect x="0" y="0" width="296" height="162" rx="12" fill="#18241a" fill-opacity="0.92" stroke="#29382a"/>
+      <text x="16" y="24" fill="#798c73" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2">MIGRATION PIPELINE</text>
+      <line x1="16" y1="34" x2="280" y2="34" stroke="#29382a" stroke-width="1"/>
+
+      <rect x="16" y="54" width="76" height="44" rx="8" fill="#1e2e1f" stroke="#3d563f"/>
+      <text x="54" y="73" text-anchor="middle" fill="#9cc78a" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">.SCRIV</text>
+      <text x="54" y="88" text-anchor="middle" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">binder + rtf</text>
+
+      <line x1="92" y1="76" x2="112" y2="76" stroke="#9cc78a" stroke-width="1.5"/>
+      <polygon points="112,72 119,76 112,80" fill="#9cc78a"/>
+
+      <rect x="120" y="46" width="80" height="60" rx="8" fill="#1e2e1f" stroke="url(#spec)" stroke-width="1.5"/>
+      <text x="160" y="70" text-anchor="middle" fill="#e6eee0" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">CONVERT</text>
+      <text x="160" y="85" text-anchor="middle" fill="#7eb89a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">own rtf</text>
+      <text x="160" y="97" text-anchor="middle" fill="#b6c99b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">0 pandoc</text>
+
+      <line x1="200" y1="76" x2="218" y2="76" stroke="#b6c99b" stroke-width="1.5"/>
+      <polygon points="218,72 225,76 218,80" fill="#b6c99b"/>
+
+      <rect x="226" y="54" width="54" height="44" rx="8" fill="#1e2e1f" stroke="#3d563f"/>
+      <text x="253" y="73" text-anchor="middle" fill="#9fd4a6" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">VAULT</text>
+      <text x="253" y="88" text-anchor="middle" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">md + git</text>
+
+      <rect x="16" y="120" width="264" height="26" rx="6" fill="#111a12" stroke="#29382a"/>
+      <circle cx="30" cy="133" r="3" fill="#9fd4a6"/>
+      <text x="41" y="137" fill="#a2b19b" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">validated on 14 scrivener 3 books</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="237" rx="14" stroke="#29382a"/>
+</svg>

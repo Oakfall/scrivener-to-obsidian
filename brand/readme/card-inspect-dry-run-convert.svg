@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="158" viewBox="0 0 422 158" fill="none">
+  <rect x="0.5" y="0.5" width="421" height="157" rx="12" fill="#18241a" stroke="#29382a"/>
+  <circle cx="27" cy="26" r="4" fill="#c9b97a"/>
+  <text x="39" y="30" fill="#c9b97a" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">USAGE  ·  PRE-RELEASE WORKING</text>
+  <text x="398" y="31" text-anchor="end" fill="#798c73" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="13">↗</text>
+
+  <text x="22" y="57" fill="#e6eee0" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700">Inspect, Dry-Run &amp; Convert</text>
+  <text x="22" y="80" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Single static binary with -dry-run, -poetry, and</text>
+  <text x="22" y="98" fill="#a2b19b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">-no-prefix flags; verified within 0.16% word count.</text>
+
+  <line x1="22" y1="126" x2="400" y2="126" stroke="#29382a" stroke-width="1"/>
+  <text x="22" y="144" fill="#798c73" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5">APACHE-2.0  ·  DOCS/FAQ.MD</text>
+</svg>

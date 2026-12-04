@@ -1,0 +1,142 @@
+{
+  "palette": "obsidian-emerald",
+  "palette_overrides": {
+    "bg": "#111a12",
+    "card": "#18241a",
+    "subcard": "#1e2e1f",
+    "chip": "#213220",
+    "border": "#29382a",
+    "border_light": "#3d563f",
+    "fg": "#e6eee0",
+    "muted": "#a2b19b",
+    "dim": "#798c73",
+    "cyan": "#9cc78a",
+    "blue": "#7eb89a",
+    "violet": "#b6c99b",
+    "teal": "#9fd4a6",
+    "amber": "#c9b97a",
+    "coral": "#d99284"
+  },
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "scriv2obsidian",
+    "eyebrow": "SCRIVENER 3 IMPORTER  \u00b7  GO STDLIB ONLY",
+    "mark": {
+      "svg_file": "../oakfall-mark.svg",
+      "fill": "#e6eee0",
+      "tile_from": "#2f4a2e",
+      "tile_to": "#18241a",
+      "tile_border": "#4b6b49"
+    },
+    "headline": [
+      "Move out of Scrivener.",
+      "Keep every snapshot."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": [
+      "Converts a .scriv project into an Oakfall vault without touching the source.",
+      "Replays every dated snapshot as a git commit; one static Go binary."
+    ],
+    "chips": [
+      {
+        "label": "Go Stdlib Only",
+        "accent": "cyan"
+      },
+      {
+        "label": "Git Snapshot Replay",
+        "accent": "teal"
+      },
+      {
+        "label": "Read-Only Source",
+        "accent": "blue"
+      }
+    ],
+    "schematic": {
+      "title": "MIGRATION PIPELINE",
+      "left": {
+        "title": ".SCRIV",
+        "sub": "binder + rtf"
+      },
+      "center": {
+        "title": "CONVERT",
+        "sub1": "own rtf",
+        "sub2": "0 pandoc"
+      },
+      "right": {
+        "title": "VAULT",
+        "sub": "md + git"
+      },
+      "status": "validated on 14 scrivener 3 books",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    {
+      "label": "Quick Start",
+      "url": "#quick-start",
+      "accent": "cyan"
+    },
+    {
+      "label": "Before & After",
+      "url": "#before-and-after",
+      "accent": "teal"
+    },
+    {
+      "label": "Git Snapshots",
+      "url": "#how-snapshots-become-history",
+      "accent": "blue"
+    },
+    {
+      "label": "FAQ",
+      "url": "docs/FAQ.md",
+      "accent": "amber"
+    }
+  ],
+  "cards": [
+    {
+      "eyebrow": "FIDELITY  \u00b7  OWN RTF READER",
+      "title": "Preserves Links & Comments",
+      "accent": "cyan",
+      "url": "#before-and-after",
+      "lines": [
+        "Parses RTF directly so footnotes, inline comments,",
+        "wikilinks, synopses, and research assets survive."
+      ],
+      "footer": "NO PANDOC  \u00b7  NO NETWORK"
+    },
+    {
+      "eyebrow": "GIT HISTORY  \u00b7  TRAILERS",
+      "title": "Dated Snapshot Replay",
+      "accent": "teal",
+      "url": "#how-snapshots-become-history",
+      "lines": [
+        "Sorts every dated RTF snapshot and commits each",
+        "with original date, title, and Snapshot-Doc-Id."
+      ],
+      "footer": "SURVIVES FILE RENAMES"
+    },
+    {
+      "eyebrow": "NOVEL TEMPLATE  \u00b7  CAST",
+      "title": "Typed Character & Place Sheets",
+      "accent": "blue",
+      "url": "#what-survives-and-what-does-not",
+      "lines": [
+        "Recognises Characters and Places/Settings folders,",
+        "setting factions and types for vault cast views."
+      ],
+      "footer": "WRITES OAKFALL VAULT SPEC"
+    },
+    {
+      "eyebrow": "USAGE  \u00b7  PRE-RELEASE WORKING",
+      "title": "Inspect, Dry-Run & Convert",
+      "accent": "amber",
+      "url": "#quick-start",
+      "lines": [
+        "Single static binary with -dry-run, -poetry, and",
+        "-no-prefix flags; verified within 0.16% word count."
+      ],
+      "footer": "APACHE-2.0  \u00b7  DOCS/FAQ.MD"
+    }
+  ]
+}
