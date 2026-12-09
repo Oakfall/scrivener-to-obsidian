@@ -17,11 +17,29 @@
     "amber": "#c9b97a",
     "coral": "#d99284"
   },
+  "light_palette": "warm-paper",
+  "light_palette_overrides": {
+    "bg": "#f1f4ec",
+    "card": "#fafcf7",
+    "subcard": "#e6ece0",
+    "chip": "#e1ead9",
+    "border": "#d5ddcd",
+    "border_light": "#b9c5b0",
+    "fg": "#1c261b",
+    "muted": "#4c5948",
+    "dim": "#525f4e",
+    "cyan": "#2f6a3f",
+    "blue": "#3b6654",
+    "violet": "#3a6338",
+    "teal": "#2a5d3b",
+    "amber": "#735912",
+    "coral": "#9c3a2e"
+  },
   "attribution": false,
   "divider": true,
   "hero": {
     "wordmark": "scriv2obsidian",
-    "eyebrow": "SCRIVENER 3 IMPORTER  \u00b7  GO STDLIB ONLY",
+    "eyebrow": "SCRIVENER 3 IMPORTER  ·  GO STDLIB ONLY",
     "mark": {
       "svg_file": "../oakfall-mark.svg",
       "fill": "#e6eee0",
@@ -95,7 +113,7 @@
   ],
   "cards": [
     {
-      "eyebrow": "FIDELITY  \u00b7  OWN RTF READER",
+      "eyebrow": "FIDELITY  ·  OWN RTF READER",
       "title": "Preserves Links & Comments",
       "accent": "cyan",
       "url": "#before-and-after",
@@ -103,10 +121,10 @@
         "Parses RTF directly so footnotes, inline comments,",
         "wikilinks, synopses, and research assets survive."
       ],
-      "footer": "NO PANDOC  \u00b7  NO NETWORK"
+      "footer": "NO PANDOC  ·  NO NETWORK"
     },
     {
-      "eyebrow": "GIT HISTORY  \u00b7  TRAILERS",
+      "eyebrow": "GIT HISTORY  ·  TRAILERS",
       "title": "Dated Snapshot Replay",
       "accent": "teal",
       "url": "#how-snapshots-become-history",
@@ -117,7 +135,7 @@
       "footer": "SURVIVES FILE RENAMES"
     },
     {
-      "eyebrow": "NOVEL TEMPLATE  \u00b7  CAST",
+      "eyebrow": "NOVEL TEMPLATE  ·  CAST",
       "title": "Typed Character & Place Sheets",
       "accent": "blue",
       "url": "#what-survives-and-what-does-not",
@@ -128,7 +146,7 @@
       "footer": "WRITES OAKFALL VAULT SPEC"
     },
     {
-      "eyebrow": "USAGE  \u00b7  PRE-RELEASE WORKING",
+      "eyebrow": "USAGE  ·  PRE-RELEASE WORKING",
       "title": "Inspect, Dry-Run & Convert",
       "accent": "amber",
       "url": "#quick-start",
@@ -136,7 +154,138 @@
         "Single static binary with -dry-run, -poetry, and",
         "-no-prefix flags; verified within 0.16% word count."
       ],
-      "footer": "APACHE-2.0  \u00b7  DOCS/FAQ.MD"
+      "footer": "APACHE-2.0  ·  DOCS/FAQ.MD"
     }
-  ]
+  ],
+  "blocks": {
+    "importer-pipeline": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "SCRIVENER 3 TO OAKFALL VAULT PIPELINE",
+      "caption": "FIG 1 — READS .SCRIV WITHOUT MUTATION AND WRITES SPEC-COMPLIANT VAULT + GIT HISTORY",
+      "nodes": [
+        {
+          "title": ".SCRIV PACKAGE",
+          "sub1": "Binder XML + RTF",
+          "sub2": "Snapshots/ + assets",
+          "accent": "cyan",
+          "arrow_label": "PARSE"
+        },
+        {
+          "title": "OWN RTF READER",
+          "sub1": "links + comments",
+          "sub2": "0 pandoc · 0 net",
+          "accent": "violet",
+          "highlight": true,
+          "arrow_label": "MAP"
+        },
+        {
+          "title": "VAULT TREE",
+          "sub1": "NN Title.md + YAML",
+          "sub2": "Research/ + manifest",
+          "accent": "teal",
+          "arrow_label": "REPLAY"
+        },
+        {
+          "title": "GIT HISTORY",
+          "sub1": "1 commit / snapshot",
+          "sub2": "original date + ID",
+          "accent": "blue"
+        }
+      ],
+      "status": "source .scriv is read-only · Go stdlib only · zero network calls",
+      "status_accent": "teal"
+    },
+    "importer-snapshot-flow": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "CHRONOLOGICAL SNAPSHOT REPLAY INTO GIT",
+      "caption": "FIG 2 — EACH DATED RTF SNAPSHOT BECOMES ONE COMMIT WITH ORIGINAL AUTHOR DATE AND TRAILERS",
+      "nodes": [
+        {
+          "title": "2020-01-19",
+          "sub1": "snap: First Draft",
+          "sub2": "author date kept",
+          "accent": "cyan",
+          "arrow_label": "NEXT"
+        },
+        {
+          "title": "2020-02-13",
+          "sub1": "snap: Rhetoric",
+          "sub2": "Snapshot-Doc-Id",
+          "accent": "blue",
+          "arrow_label": "NEXT"
+        },
+        {
+          "title": "2021-10-02",
+          "sub1": "snap: Second Draft",
+          "sub2": "Word-Count trailer",
+          "accent": "teal",
+          "arrow_label": "TOP"
+        },
+        {
+          "title": "FINAL IMPORT",
+          "sub1": "feat(novel): import",
+          "sub2": "live draft on HEAD",
+          "accent": "violet",
+          "highlight": true
+        }
+      ],
+      "status": "git log --grep=\"Snapshot-Doc-Id: ...\" follows one scene across renames",
+      "status_accent": "teal"
+    },
+    "importer-quickstart-cli": {
+      "type": "code",
+      "variant": "terminal",
+      "title": "sh · inspect and convert a Scrivener 3 project",
+      "status": "GO 1.23 · STDLIB ONLY",
+      "status_accent": "teal",
+      "caption": "SESSION 1 — INSPECT BEFORE CONVERTING, THEN REPLAY SNAPSHOTS AS GIT COMMITS",
+      "copy_fallback": true,
+      "entries": [
+        { "kind": "cmd", "text": "go install github.com/oakfall/scrivener-to-obsidian/cmd/scriv2obsidian@main" },
+        { "kind": "sep" },
+        { "kind": "cmd", "text": "scriv2obsidian inspect ~/Dropbox/Apps/Scrivener/Novel.scriv", "note": "inventory first" },
+        { "kind": "cmd", "text": "scriv2obsidian convert -out ~/Writing -git ~/Dropbox/Apps/Scrivener/Novel.scriv" },
+        { "kind": "out", "marker": "✓", "accent": "teal", "text": "writes ~/Writing vault + git snapshot commits (source untouched)" }
+      ]
+    },
+    "importer-validation-stats": {
+      "type": "stats",
+      "variant": "monograph",
+      "eyebrow": "REAL-PROJECT VALIDATION  ·  I0–I7 DONE",
+      "meta": "I8 RELEASE BINARIES NEXT",
+      "caption": "METRICS 1 — VERIFIED ON 14 REAL SCRIVENER 3 PROJECTS AGAINST INDEPENDENT RTF CONVERSION",
+      "items": [
+        {
+          "label": "BOOKS",
+          "value": "14",
+          "delta": "exact",
+          "detail": "Docs, snaps & assets",
+          "accent": "cyan"
+        },
+        {
+          "label": "WORD DELTA",
+          "value": "≤ 0.16%",
+          "delta": "textutil",
+          "detail": "Own Go RTF parser",
+          "accent": "teal"
+        },
+        {
+          "label": "RUNTIME DEPS",
+          "value": "0",
+          "delta": "Go stdlib",
+          "detail": "No pandoc, no net",
+          "accent": "blue"
+        },
+        {
+          "label": "SOURCE PACKAGE",
+          "value": "Read-Only",
+          "delta": "safe retry",
+          "detail": ".scriv never edited",
+          "accent": "amber"
+        }
+      ]
+    }
+  }
 }

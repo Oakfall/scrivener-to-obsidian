@@ -1,21 +1,21 @@
 <!-- markframe:start -->
 <p align="center">
-  <img src="./brand/readme/hero.svg" width="100%" alt="Header"/>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="scriv2obsidian -- Move out of Scrivener. Keep every snapshot."/></picture>
 </p>
 
 <p align="center">
-  <a href="#quick-start"><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></a>&nbsp;
-  <a href="#before-and-after"><img src="./brand/readme/nav-before-after.svg" alt="Before &amp; After"/></a>&nbsp;
-  <a href="#how-snapshots-become-history"><img src="./brand/readme/nav-git-snapshots.svg" alt="Git Snapshots"/></a>&nbsp;
-  <a href="docs/FAQ.md"><img src="./brand/readme/nav-faq.svg" alt="FAQ"/></a>
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-quick-start.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-quick-start-light.svg"/><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></picture></a>&nbsp;
+  <a href="#before-and-after"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-before-after.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-before-after-light.svg"/><img src="./brand/readme/nav-before-after.svg" alt="Before &amp; After"/></picture></a>&nbsp;
+  <a href="#how-snapshots-become-history"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-git-snapshots.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-git-snapshots-light.svg"/><img src="./brand/readme/nav-git-snapshots.svg" alt="Git Snapshots"/></picture></a>&nbsp;
+  <a href="docs/FAQ.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-faq.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-faq-light.svg"/><img src="./brand/readme/nav-faq.svg" alt="FAQ"/></picture></a>
 </p>
 
 <p align="center">
-  <a href="#before-and-after"><img src="./brand/readme/card-preserves-links-comments.svg" width="48.8%" alt="Preserves Links &amp; Comments"/></a>&nbsp;
-  <a href="#how-snapshots-become-history"><img src="./brand/readme/card-dated-snapshot-replay.svg" width="48.8%" alt="Dated Snapshot Replay"/></a>
+  <a href="#before-and-after"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-preserves-links-comments.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-preserves-links-comments-light.svg"/><img src="./brand/readme/card-preserves-links-comments.svg" width="48.8%" alt="Preserves Links &amp; Comments"/></picture></a>&nbsp;
+  <a href="#how-snapshots-become-history"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-dated-snapshot-replay.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-dated-snapshot-replay-light.svg"/><img src="./brand/readme/card-dated-snapshot-replay.svg" width="48.8%" alt="Dated Snapshot Replay"/></picture></a>
   <br/>
-  <a href="#what-survives-and-what-does-not"><img src="./brand/readme/card-typed-character-place-sheets.svg" width="48.8%" alt="Typed Character &amp; Place Sheets"/></a>&nbsp;
-  <a href="#quick-start"><img src="./brand/readme/card-inspect-dry-run-convert.svg" width="48.8%" alt="Inspect, Dry-Run &amp; Convert"/></a>
+  <a href="#what-survives-and-what-does-not"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-typed-character-place-sheets.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-typed-character-place-sheets-light.svg"/><img src="./brand/readme/card-typed-character-place-sheets.svg" width="48.8%" alt="Typed Character &amp; Place Sheets"/></picture></a>&nbsp;
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-inspect-dry-run-convert.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-inspect-dry-run-convert-light.svg"/><img src="./brand/readme/card-inspect-dry-run-convert.svg" width="48.8%" alt="Inspect, Dry-Run &amp; Convert"/></picture></a>
 </p>
 
 ---
@@ -31,30 +31,11 @@ One static binary. Go standard library only. No pandoc, no network, and your `.s
 
 ## What happens to your project
 
-```mermaid
-flowchart LR
-    subgraph scriv["Novel.scriv"]
-        direction TB
-        s1["Binder XML<br/>titles, order, labels, status, keywords"]
-        s2["content.rtf per document"]
-        s3["synopsis.txt, notes.rtf, content.comments"]
-        s4["Snapshots/<br/>dated RTF per snapshot"]
-        s5["Research PDFs and images"]
-    end
-    tool(["scriv2obsidian"])
-    subgraph vault["Vault/Novel/"]
-        direction TB
-        v1["Manuscript/01 Part One/02 Chapter Two.md<br/>ordered folders and files"]
-        v2["YAML frontmatter<br/>id, synopsis, label, status, tags, notes"]
-        v3["Markdown footnotes, %% comments %%, [[wikilinks]]"]
-        v4["Research/ and _attachments/"]
-        v5["_Project.md + manifest"]
-    end
-    git[("git history<br/>one commit per snapshot,<br/>original date and title")]
-    scriv --> tool
-    tool --> vault
-    tool --> git
-```
+<!-- markframe:block:importer-pipeline:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-importer-pipeline.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-importer-pipeline-light.svg"/><img src="./brand/readme/diagram-importer-pipeline.svg" width="100%" alt="SCRIVENER 3 TO OAKFALL VAULT PIPELINE -- .SCRIV PACKAGE → OWN RTF READER → VAULT TREE → GIT HISTORY"/></picture>
+</p>
+<!-- markframe:block:importer-pipeline:end -->
 
 ## Before and after
 
@@ -83,14 +64,11 @@ flowchart LR
 
 Scrivener keeps each snapshot as a dated RTF file next to the document. The importer sorts every snapshot in the project by date and commits them in order, each one touching only its own document, with the author date set to when you took it. Your current text lands in a final import commit on top.
 
-```mermaid
-gitGraph
-    commit id: "snap: First Draft (2020-01-19)"
-    commit id: "snap: First Draft Completion (2020-01-20)"
-    commit id: "snap: Rhetoric (2020-02-13)"
-    commit id: "snap: Second Draft (2021-10-02)"
-    commit id: "feat(novel): import from Scrivener" type: HIGHLIGHT
-```
+<!-- markframe:block:importer-snapshot-flow:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-importer-snapshot-flow.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-importer-snapshot-flow-light.svg"/><img src="./brand/readme/diagram-importer-snapshot-flow.svg" width="100%" alt="CHRONOLOGICAL SNAPSHOT REPLAY INTO GIT -- 2020-01-19 → 2020-02-13 → 2021-10-02 → FINAL IMPORT"/></picture>
+</p>
+<!-- markframe:block:importer-snapshot-flow:end -->
 
 Each snapshot commit carries trailers a tool can filter on without guessing:
 
@@ -107,15 +85,22 @@ Word-Count: 2417
 
 ## Quick start
 
-```sh
-go install github.com/oakfall/scrivener-to-obsidian/cmd/scriv2obsidian@latest
+<!-- markframe:block:importer-quickstart-cli:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/code-importer-quickstart-cli.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/code-importer-quickstart-cli-light.svg"/><img src="./brand/readme/code-importer-quickstart-cli.svg" width="100%" alt="SESSION 1 — INSPECT BEFORE CONVERTING, THEN REPLAY SNAPSHOTS AS GIT COMMITS"/></picture>
+</p>
 
-# see what is inside before you convert anything
+<details>
+<summary>Copy runnable commands</summary>
+
+```bash
+go install github.com/oakfall/scrivener-to-obsidian/cmd/scriv2obsidian@main
 scriv2obsidian inspect ~/Dropbox/Apps/Scrivener/Novel.scriv
-
-# convert into a vault folder and replay snapshots as git history
 scriv2obsidian convert -out ~/Writing -git ~/Dropbox/Apps/Scrivener/Novel.scriv
 ```
+
+</details>
+<!-- markframe:block:importer-quickstart-cli:end -->
 
 Open `~/Writing` as a vault in Obsidian. Done.
 
@@ -150,6 +135,12 @@ Run it as many times as you like; the source package is read-only to the tool.
 The existing tools export text and folders. None carry snapshots across, and most drop notes, footnotes, and links. This one is built around a small written [vault spec](https://github.com/oakfall/oakfall/blob/main/docs/spec.md) so the output is usable by any tool, with or without a plugin, and it reads RTF itself because pandoc's RTF reader silently deletes hyperlink fields, which is where Scrivener keeps comments and internal links.
 
 ## Status
+
+<!-- markframe:block:importer-validation-stats:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/stats-importer-validation-stats.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/stats-importer-validation-stats-light.svg"/><img src="./brand/readme/stats-importer-validation-stats.svg" width="100%" alt="REAL-PROJECT VALIDATION · I0–I7 DONE -- BOOKS: 14, WORD DELTA: ≤ 0.16%, RUNTIME DEPS: 0, SOURCE PACKAGE: Read-Only"/></picture>
+</p>
+<!-- markframe:block:importer-validation-stats:end -->
 
 Pre-release, working. The full pipeline runs: binder, layout, frontmatter, footnotes and comments, links, inline images, research assets, snapshots to the files store and to git. Validated on fourteen real Scrivener 3 projects: document, snapshot, and asset counts matched the packages exactly, and word counts came within 0.16% of an independent RTF conversion. What remains for v0.1.0 is release binaries. Until then:
 
